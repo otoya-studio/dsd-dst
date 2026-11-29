@@ -1,0 +1,22 @@
+[package]
+name = "dsd-dst"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT OR Apache-2.0"
+description = "Decoder for DST (Direct Stream Transfer), the lossless compression of 1-bit DSD audio on SACDs and in DSDIFF files"
+repository = "https://github.com/otoya-studio/dsd-dst"
+readme = "README.md"
+keywords = ["dsd", "dst", "sacd", "dsdiff", "audio"]
+categories = ["multimedia::audio", "multimedia::encoding"]
+publish = true
+
+[dependencies]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[[bench]]
+name = "throughput"
+harness = false
