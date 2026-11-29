@@ -10,10 +10,12 @@ use dsd_dst::{Decoder, DSD64_RATE};
 fn main() -> Result<(), dsd_dst::Error> {
     let mut decoder = Decoder::new(DSD64_RATE, 2)?;
     let mut dsd = vec![0; decoder.frame_bytes()];
-    // One frame: in a DSDIFF file, the body of a `DSTF` chunk.
+
+    // One frame: in a DSDIFF file, the body of a `DSTF` chunk
     let frame = [&[0x00][..], &[0x69; 9408][..]].concat();
     decoder.decode(&frame, &mut dsd)?;
-    // `dsd` now holds 1/75 s of both channels, interleaved byte by byte, MSB first.
+
+    // `dsd` now holds 1/75 s of both channels, MSB first
     assert_eq!(dsd[0], 0x69);
     Ok(())
 }

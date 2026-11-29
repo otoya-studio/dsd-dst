@@ -1,5 +1,3 @@
-# CI of a published library repository; scripts/export-lib.sh copies it to .github/workflows/ci.yml,
-# with deny.toml and dependabot.yml from this folder.
 name: CI
 
 on:
@@ -34,15 +32,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.87
       - run: cargo build --all-features
 
-  # Licences, security advisories and duplicate versions of the dependencies (deny.toml).
   deny:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: EmbarkStudios/cargo-deny-action@v2
 
-  # Breaking API changes against the last release on crates.io. There is nothing to compare
-  # with before the first release: set the repository variable PUBLISHED to true after it.
   semver:
     if: vars.PUBLISHED == 'true'
     runs-on: ubuntu-latest
